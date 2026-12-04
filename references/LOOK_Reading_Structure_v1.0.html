@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="LVmxKWgNGkniuxa6e3ZQoG">
+<head data-page-node-id="c8iLUjdBgAZIsmbsok4dqj">
+<meta charset="utf-8" data-page-node-id="m1fbehDTqtOBle5oi9TJI9">
+<title>LOOK Reading 通用结构 v1.0</title>
+<style>
+  :root{
+    --paper:#FFFDF7; --ink:#0E2A4E; --sub:#5A6B80;
+    --coral:#E92E3C; --orange:#E87519; --blue:#2A7FC0; --green:#188B70; --yellow:#FFD22F;
+    --line:#E4E1D6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#F1EEE4;color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .page{max-width:1180px;margin:32px auto;background:var(--paper);border-radius:18px;
+    padding:48px 56px 44px;box-shadow:0 18px 48px rgba(14,42,78,.14)}
+  header{border-bottom:3px solid var(--ink);padding-bottom:18px;margin-bottom:26px}
+  .kicker{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:800;
+    font-size:13px;letter-spacing:.12em;padding:5px 14px;border-radius:999px}
+  h1{font-size:38px;margin:14px 0 6px;letter-spacing:.01em}
+  .meta{color:var(--sub);font-size:14px;font-weight:600}
+  .lead{margin:18px 0 30px;font-size:17px;line-height:1.75;color:#243B55}
+  .lead b{color:var(--coral)}
+  h2{font-size:22px;margin:34px 0 12px;display:flex;align-items:center;gap:10px}
+  h2::before{content:"";width:8px;height:22px;border-radius:4px;background:var(--blue)}
+  table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6}
+  th{background:#0E2A4E;color:#fff;font-weight:800;text-align:left;padding:10px 12px;font-size:13.5px;letter-spacing:.04em}
+  td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#FBF8EF}
+  td.stage{font-weight:800;white-space:nowrap}
+  td.pages{font-weight:800;color:var(--blue);white-space:nowrap}
+  .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;
+    background:var(--blue);color:#fff;font-size:13px;font-weight:800;margin-right:8px}
+  .tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;margin-left:6px}
+  .t-coral{background:#FDECE4;color:var(--coral)}
+  .t-green{background:#E8F4EC;color:var(--green)}
+  .t-orange{background:#FDEEDD;color:var(--orange)}
+  .diff{display:grid;grid-template-columns:1fr 44px 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .diff .h{background:#F4F1E6;font-weight:800;font-size:13px;letter-spacing:.06em;padding:9px 14px;color:var(--sub)}
+  .diff .c{padding:12px 14px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.65}
+  .diff .arrow{display:grid;place-items:center;border-top:1px solid var(--line);color:var(--orange);font-weight:800}
+  .old{color:#8A94A3}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
+  .card b{display:block;font-size:15px;margin-bottom:6px}
+  .card span{font-size:14px;color:#41566F;line-height:1.65}
+  ul.check{list-style:none;padding:0;margin:8px 0 0}
+  ul.check li{position:relative;padding-left:26px;margin:9px 0;font-size:14.5px;line-height:1.65}
+  ul.check li::before{content:"";position:absolute;left:0;top:7px;width:13px;height:13px;
+    border:2.5px solid var(--green);border-radius:3px}
+  .note{margin-top:8px;font-size:13.5px;color:var(--sub);line-height:1.7}
+  footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:#8A94A3}
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none;margin:0;max-width:none;border-radius:0;padding:26px 30px}
+    h2{break-after:avoid}
+    table,.cards,.diff{break-inside:avoid}
+  }
+</style>
+</head>
+<body data-page-node-id="HiF80ZLMtKgBEI0VrP0JJf">
+<div class="page" data-page-node-id="on0lOBnuYssstOxuYlmuWs">
+  <header data-page-node-id="5JjSNJL9qHT4Ac5TBMFsXt">
+    <span class="kicker" data-page-node-id="uzUtQ5Tiucvjm7X085dS48">LOOK READING · CANONICAL v1.0</span>
+    <h1 data-page-node-id="eQl3e7AW75zVcAj4wsgGgM">阅读课通用结构（按 U8 L2 v8 校准）</h1>
+    <p class="meta" data-page-node-id="JQ1npQwmNDWdsWmFQzY0nd">2026-12-03 · 以《At the Farm》15 页为样板 · 适用于同课型 Reading Lesson</p>
+  </header>
+
+  <p class="lead" data-page-node-id="IoW9IuEJIUA2LgydzPuJtL">
+    一条主线，四件事：<b data-page-node-id="WCrvRrGQmqN382sK87nRyY">先看懂整段，再处理语言，然后把信息组织起来，最后搬去用</b>。
+    阶段顺序固定，页数随段落数伸缩；<b data-page-node-id="JwDrri2d1UI4WxsBFu2mPW">Vocabulary in Context 是动作，不是单独一页</b> —— 它发生在每一段的 Bottom-up 里。
+  </p>
+
+  <h2 data-page-node-id="ZMLTOHnDBqHGRb0pK0O80W">一、七阶段主表</h2>
+  <table data-page-node-id="ApvY9wSkkMzsboCCF8husB">
+    <thead data-page-node-id="TWB3xRufJYKacMBpmv3AwX">
+      <tr data-page-node-id="WJWUz5EQcnphNrhejHxG11"><th style="width:19%" data-page-node-id="MDs46JWL22bmTOlLemvhLa">阶段</th><th style="width:33%" data-page-node-id="mhEbWe7EtqKmQST6bYoAXa">学生要做的动作</th><th style="width:34%" data-page-node-id="gZep4r3Gph7iBlGdyEiqfC">屏幕上必须出现的东西</th><th style="width:14%" data-page-node-id="PJpydIt41EfuP0c4nZSE9M">参考页</th></tr>
+    </thead>
+    <tbody data-page-node-id="Kdcr1FG1B3Pxl8I5hMBHVa">
+      <tr data-page-node-id="CjhdLrZEJAAMpvuGQ9hPsn">
+        <td class="stage" data-page-node-id="42WBSnFsHs0y2GNGBGlu9x"><span class="n" data-page-node-id="ErnixXyEYQqSmFXYLKl9CR">1</span>教学目标</td>
+        <td data-page-node-id="GQLwOTjdk32WvxE2PzuEsf">知道这节课要完成哪几件阅读任务，并在结尾回来核对。</td>
+        <td data-page-node-id="ileZTPZJWF62MUWEeFgaDd">三张任务卡（读故事 / 弄懂一个词 / 说出人物与动物），完成一个点亮一个。</td>
+        <td class="pages" data-page-node-id="7yFSpTZAIcgoTpFYFe5XEH">P1</td>
+      </tr>
+      <tr data-page-node-id="1FvuHCM2wTUHD0mH2WHVPg">
+        <td class="stage" data-page-node-id="jYBsBMcurfBQBAlyXCadhU"><span class="n" data-page-node-id="Hq4xqAAV5B6sBdaMW65aM6">2</span>Before Reading</td>
+        <td data-page-node-id="ihuAFQj7DVgCIxL16PJrpA">把已有经验调出来：两个场景有什么不同？图上有什么？猜文章讲什么。</td>
+        <td data-page-node-id="F5GhwZ1kFnsBxoQZfVOijH">情境对比页 + 观察预测页；预测只提问，<b data-page-node-id="Cwvne8s8dsdRRJoWlc9E2w">先不揭示答案</b>。</td>
+        <td class="pages" data-page-node-id="PG9otvaMzCZfgknuQ0nk4D">P2–P3</td>
+      </tr>
+      <tr data-page-node-id="qwEXTu4mzrfx5DKMjHzxOK">
+        <td class="stage" data-page-node-id="C15nQzccMQBGmNcElKXOu9"><span class="n" data-page-node-id="GUg51j50sPtpYj5A84ROGw">3</span>Paragraph Reading</td>
+        <td data-page-node-id="R9rgb1WbWzus60BkASKgAT">一页一段：先回答"这段在说什么"，再处理词、句、指代。</td>
+        <td data-page-node-id="jJToDPWKI0LnKP2E5V7uE4">每页两个标记：<b data-page-node-id="pcc97dDnWmqej1U5HGQU0f">TOP-DOWN</b>（理解问 → 点开答案）＋ <b data-page-node-id="YP2twbvP7gSBC2rg3APxva">BOTTOM-UP</b>（词汇/句子任务）。</td>
+        <td class="pages" data-page-node-id="i8Lka03vRPa3heRs3S1iB2">P4–P7</td>
+      </tr>
+      <tr data-page-node-id="L7FqGhdCQXCkDLkZJZORMW">
+        <td class="stage" data-page-node-id="weoPnJ73EVpDK1kbBtJz2q"><span class="n" data-page-node-id="MiUaIFHy6y4YTsG5auIamb">4</span>Information Organization</td>
+        <td data-page-node-id="QZwistpCkdYp80peN7rgu9">把四段的信息合成一张图，连出关系，再照着图复述。</td>
+        <td data-page-node-id="xRo5nXu4bcHcyrXy46kR08">导图（词卡放对后<b data-page-node-id="5Ad9uXOPMmgMunnvooHgF4">图片跟答案一起出现</b>）→ 关系连线 → 地图复述（图片 + 整句，三轮：整句 / 关键词 / 导游）。</td>
+        <td class="pages" data-page-node-id="KgJSOroQFGS0YpH0uh7Hkj">P8–P10</td>
+      </tr>
+      <tr data-page-node-id="Qkq2hLhKR1B7GjQ2mmky6M">
+        <td class="stage" data-page-node-id="5xgfx0dCQ6Vfi04ILpeh9k"><span class="n" data-page-node-id="ShsiZWoWcYdrqnmfokZHBL">5</span>Language Focus</td>
+        <td data-page-node-id="AiRdnMKGGMhkzh5JvCkCHc">把课文里的词和句型拿到新地方用：换场景选词、同一个词换个意思、语法操练。</td>
+        <td data-page-node-id="qAOWQ0FrFFjlO0XIreAy4v">词汇迁移（新语境）→ 同词新语境（翻卡看两种意思）→ 语法（Can / Can't 只说能力）。</td>
+        <td class="pages" data-page-node-id="xSuzCXkrS9dQlo76GBqVqw">P11–P13</td>
+      </tr>
+      <tr data-page-node-id="95IBAA7PFSgTphIqrE2hnF">
+        <td class="stage" data-page-node-id="O4w9S8isO0Yu7XPwdsEQh1"><span class="n" data-page-node-id="MbX7FrvqgzX0xYn7SuXfi4">6</span>Output &amp; Transfer</td>
+        <td data-page-node-id="cRFfD1leziwOkldzbitSBi">做一个自己的版本：选动物、安排食物、介绍"我的农场"。</td>
+        <td data-page-node-id="dwDvR34KN2deoaaD86Hjza">学生自己的农场板 + 逐句生成的介绍（This is my farm. I have a …）。</td>
+        <td class="pages" data-page-node-id="4Mg8Pn8KcP4GO8CsI6Vsfp">P14</td>
+      </tr>
+      <tr data-page-node-id="877aBrqzKHpBysqsI6vhIH">
+        <td class="stage" data-page-node-id="1QHO49OUiNgItfEvHtf0v2"><span class="n" data-page-node-id="9CLcGU4NGSfnmzV5hgW2ew">7</span>Review</td>
+        <td data-page-node-id="KFehGNqzPyq3TBEC7tYVeY">回答三个检测问题，独立说一段介绍。</td>
+        <td data-page-node-id="grdpHIv3PkZxmXcPMLYEOI">三张检测卡（点开出答案）+ 全课任务回顾。</td>
+        <td class="pages" data-page-node-id="KDy2sROliIGdxFzYKFT8Od">P15</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note" data-page-node-id="eERFVoRoK0sMkqZSOn2FWC">段落数变化时：P4–P7 按"一页一段"扩缩（三段 → P4–P6，五段 → P4–P8），后面的页码整体顺延；<b data-page-node-id="m1OjBxXDOMEWvJ5iC6PoDK">七阶段的顺序与每阶段的固定动作不变</b>。</p>
+
+  <h2 data-page-node-id="DmPt5Ik0a37xQAokdZxTx4">二、和你原表的五处出入</h2>
+  <div class="diff" data-page-node-id="I606ogTfruaVcE1pCN13RF">
+    <div class="h" data-page-node-id="5AAuPB8QfKf99Z1Jfs3lWO">你的原表</div><div class="h" data-page-node-id="LUB5zQEFXuvpDmpSfK1zfY"></div><div class="h" data-page-node-id="D87RZ8C7WmubHiaCuWNJ9i">按 v8 校准后</div>
+
+    <div class="c old" data-page-node-id="EntCbBXKhJryYmyAARFOG1">2. Before Reading　P1–P2</div><div class="arrow" data-page-node-id="1ZkTo3BQOhIxYQQvLBd5Fi">→</div>
+    <div class="c" data-page-node-id="6zYoleqVjaXaaNUqqtGtbS"><b data-page-node-id="WKtNSnFWmwj5rRFJ2adUpK">P2–P3</b>：P1 是教学目标，不能同时算进 Before Reading；观察预测单独占 P3。</div>
+
+    <div class="c old" data-page-node-id="VZgm3NxsZ4hhyGTOnTwVmz">3. Vocabulary in Context　P3</div><div class="arrow" data-page-node-id="0oz5P2zOOQyAKv6jCAryDE">→</div>
+    <div class="c" data-page-node-id="CgXpdHlxiq0Uk7QugTMsIr"><b data-page-node-id="zdGpwbsLJWNhIYXsWxycpB">不单独占页</b>，并入第 3 阶段每页的 Bottom-up（P4 friends/animals、P5 pen、P6 farmer、P7 too）。P3 是观察预测页。</div>
+
+    <div class="c old" data-page-node-id="ltTIWrSE153x5TFrC8J8AE">4. Paragraph Reading　P4–P10</div><div class="arrow" data-page-node-id="ACO3404r4F5GJaaSG2WEM0">→</div>
+    <div class="c" data-page-node-id="Wb6TzUqlkf76cFTzUZMN4N"><b data-page-node-id="dFUEFGTYgMr1P6NF4LHo1q">P4–P7</b>：一段一页。P8–P10 已经不是"读段落"，而是整理信息（导图 / 关系 / 复述）。</div>
+
+    <div class="c old" data-page-node-id="lsXbvOiZzeJnxXW3KtrQsO">5. Mind Map　P5、P11</div><div class="arrow" data-page-node-id="A7TeY3eJerqbBgFSgSYqQ6">→</div>
+    <div class="c" data-page-node-id="K6n2J0FpduUDfhfDPil5Oq"><b data-page-node-id="iWrInN3xMwDRbAXwMPTqpP">P8 一张</b>：词卡放对，图片和答案一起出来；P9 是信息关系连线，P10 是地图复述。旧版"P5 骨架 + P12 补全"的双导图已废。</div>
+
+    <div class="c old" data-page-node-id="pXVFixSMC6gXmWOvSoGVXy">6. Grammar &amp; Language　P8–P9 及补充练习</div><div class="arrow" data-page-node-id="Li8XlFhPIpwON7lDCiIN1P">→</div>
+    <div class="c" data-page-node-id="AuTpzrEkJyIYv2y5MEOwHt"><b data-page-node-id="GpxtoJbWDCzFDHQFAeKATz">P11–P13</b>：P11 换场景选词、P12 同词新语境、P13 Can / Can't。P8–P9 属于信息组织。</div>
+
+    <div class="c old" data-page-node-id="eSDGwKtOMuMziPIMpNl5bx">7. Output &amp; Transfer　P12–P15<br data-page-node-id="NBdAnpriN4BwVzpFBGro6v">8. Review　P15</div><div class="arrow" data-page-node-id="K8dt3fgiGKlb5KlPTscZol">→</div>
+    <div class="c" data-page-node-id="Po0L6twdnbVc3Hl0atlwnc"><b data-page-node-id="BIQRqH84oHTiT2qBPBDgG9">Output = P14</b>（小农夫），<b data-page-node-id="CA4AhOuVHBGpBKfUg3qTuJ">Review = P15</b>；复述 P10 归在信息组织里，不再重复算一次输出。</div>
+  </div>
+
+  <h2 data-page-node-id="k3iSvN5xSVTzo1rQfzvAJi">三、四个贯穿动作（不单独占页，但每课必须有）</h2>
+  <div class="cards" data-page-node-id="xqgHapIA9pyZm8e85x2TOw">
+    <div class="card" data-page-node-id="sVTI9WVWUEMCcyUBmBP1xj"><b data-page-node-id="p8vUCv1IPpjxvE7gMOgFHN">① 先整段，后语言</b><span data-page-node-id="pK7t9G5QR1uQmmSZ8zogVp">每段先问"这段在说什么"，学生答得出，才处理词和句。不要先讲词再读段。</span></div>
+    <div class="card" data-page-node-id="J9RQX6eO4mj08Ne99I22zP"><b data-page-node-id="Om4iOdrCFn1BmZtcEeuibE">② 词汇在语境里解决</b><span data-page-node-id="De2bRw3uj35kCyvjJLYC19">用转折词（BUT）、后一句解释、代词指代去猜，而不是给中文意思。</span></div>
+    <div class="card" data-page-node-id="1Mai86u3MmNuj1C1YyDJUD"><b data-page-node-id="lK5Mi5xFgzFxKyfvozJx0h">③ 图随文出</b><span data-page-node-id="LlOYofmakW73d0vzkqJyuF">导图分支、复述圆点，点开时<b data-page-node-id="YmuwxDPgzFcQEvWyKR87ji">图片和句子一起出现</b>；只有文字等于回到读书。</span></div>
+    <div class="card" data-page-node-id="90y0obkuKJJ8LusXSyjrpB"><b data-page-node-id="9cjBC7j4kS4M1UbYB3sUal">④ 复述三轮支架</b><span data-page-node-id="3lylLYNFOug53tjFTG6Yi4">整句 → 关键词 → 学生当导游。三轮用同一张图，支架渐隐，不是换三张图。</span></div>
+  </div>
+
+  <h2 data-page-node-id="S7oAIPJawIX6GlSt5v0oNO">四、生产时的验收清单</h2>
+  <ul class="check" data-page-node-id="0mjsZH7cUteIrbIlmDaw5d">
+    <li data-page-node-id="v1YTZSYHvdvHCoOMlVNZ9K">P4–P7 每页都能指出 TOP-DOWN 与 BOTTOM-UP 两个块，且顺序不能颠倒。</li>
+    <li data-page-node-id="QGi1COvQQCmZFo8kxtJckI">词汇页不超过一个：本课是 P5 的 pen（用 BUT 推断），其余词都落在段内处理，不另开词表页。</li>
+    <li data-page-node-id="GRzC2ok5VsgxNNbcwub2o2">导图只有一张，且分支揭示时带图；信息关系页只连关系，不重复填词。</li>
+    <li data-page-node-id="QsP2WGTZAYE1EESEk6fjs2">复述页有图、有整句、有三轮；纯文字卡或背课文都不算复述。</li>
+    <li data-page-node-id="bsO8p6PoAlYe18XZlAsZfq">P11–P13 每页都要有<b data-page-node-id="v7Vb7mpnnaX0LKrAKwF5py">新的应用要求</b>（换场景 / 换词义 / 换句型），不重复 P4–P7 做过的题。</li>
+    <li data-page-node-id="EL2mROSZJKP1Lll7TnojfV">字号与 U10 L2 定稿同阶：标题 56、阅读句 34–40、答案 30–40、标签 20–30。</li>
+  </ul>
+
+  <footer data-page-node-id="XmYEAtL6F0PTkK4NwHmbrW">样板来源：LOOK 1 Unit 8《At the Farm》L2 v8（15 页）。本文件为结构规范，不替代单课的教学设计稿。</footer>
+</div>
+</body>
+</html>

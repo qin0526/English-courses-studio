@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="qQiFF45OanNrLoDjJpBpc4">
+<head data-page-node-id="sQ7hNilRg6natrMZEcd4Jm">
+<meta charset="utf-8" data-page-node-id="xB7YLbmlU5WaRlDu5h80Qk">
+<title>LOOK Phonics 通用结构 v2.0（CANONICAL）</title>
+<style>
+  :root{
+    --paper:#FFFDF7; --ink:#0E2A4E; --sub:#5A6B80;
+    --coral:#E92E3C; --orange:#E87519; --blue:#2A7FC0; --green:#188B70; --yellow:#FFD22F;
+    --line:#E4E1D6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#F1EEE4;color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .page{max-width:1180px;margin:32px auto;background:var(--paper);border-radius:18px;
+    padding:48px 56px 44px;box-shadow:0 18px 48px rgba(14,42,78,.14)}
+  header{border-bottom:3px solid var(--ink);padding-bottom:18px;margin-bottom:26px}
+  .kicker{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:800;
+    font-size:13px;letter-spacing:.12em;padding:5px 14px;border-radius:999px}
+  h1{font-size:38px;margin:14px 0 6px;letter-spacing:.01em}
+  .meta{color:var(--sub);font-size:14px;font-weight:600}
+  .lead{margin:18px 0 30px;font-size:17px;line-height:1.75;color:#243B55}
+  .lead b{color:var(--coral)}
+  h2{font-size:22px;margin:34px 0 12px;display:flex;align-items:center;gap:10px}
+  h2::before{content:"";width:8px;height:22px;border-radius:4px;background:var(--blue)}
+  table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6}
+  th{background:#0E2A4E;color:#fff;font-weight:800;text-align:left;padding:10px 12px;font-size:13.5px;letter-spacing:.04em}
+  td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#FBF8EF}
+  td.stage{font-weight:800;white-space:nowrap}
+  td.pages{font-weight:800;color:var(--blue);white-space:nowrap}
+  .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;
+    background:var(--blue);color:#fff;font-size:13px;font-weight:800;margin-right:8px}
+  code{background:#F0EDE2;border-radius:4px;padding:1px 5px;font-size:13.5px;color:#243B55}
+  .diff{display:grid;grid-template-columns:1fr 44px 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .diff .h{background:#F4F1E6;font-weight:800;font-size:13px;letter-spacing:.06em;padding:9px 14px;color:var(--sub)}
+  .diff .c{padding:12px 14px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.65}
+  .diff .arrow{display:grid;place-items:center;border-top:1px solid var(--line);color:var(--orange);font-weight:800}
+  .old{color:#8A94A3}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
+  .card b{display:block;font-size:15px;margin-bottom:6px}
+  .card span{font-size:14px;color:#41566F;line-height:1.65}
+  .five{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:10px 0 4px}
+  .step{border:2px solid var(--line);border-radius:12px;padding:12px 12px 14px;background:#fff;position:relative}
+  .step i{position:absolute;top:-11px;left:12px;background:var(--coral);color:#fff;font-style:normal;
+    font-weight:800;font-size:12px;padding:2px 9px;border-radius:999px}
+  .step b{display:block;font-size:14.5px;margin:10px 0 6px}
+  .step span{font-size:13px;line-height:1.6;color:#41566F;display:block}
+  ul.check{list-style:none;padding:0;margin:8px 0 0}
+  ul.check li{position:relative;padding-left:26px;margin:9px 0;font-size:14.5px;line-height:1.65}
+  ul.check li::before{content:"";position:absolute;left:0;top:7px;width:13px;height:13px;
+    border:2.5px solid var(--green);border-radius:3px}
+  ul.plain{padding-left:20px;margin:8px 0 0}
+  ul.plain li{font-size:14.5px;line-height:1.75;margin:6px 0}
+  .note{margin-top:8px;font-size:13.5px;color:var(--sub);line-height:1.7}
+  .flag{border-left:8px solid var(--yellow);background:#FFF8E4;border-radius:10px;
+    padding:12px 16px;margin:16px 0 0;font-size:14.5px;line-height:1.75}
+  footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:#8A94A3}
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none;margin:0;max-width:none;border-radius:0;padding:26px 30px}
+    h2{break-after:avoid}
+    table,.cards,.diff,.five{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <span class="kicker">LOOK PHONICS · CANONICAL v2.0</span>
+    <h1>拼读课通用结构（八阶段）</h1>
+    <p class="meta">2026-12-04 · 按老师八阶段路径重构 · 样板：LOOK 1 Unit 8 L3《Let's Count! Open the Door.》15 页</p>
+  </header>
+
+  <p class="lead">
+    一条学习路径：<b>情境理解 → 语音感知 → 拼读解码 → 游戏练习 → 独立运用 → 故事应用 → 迁移验证 → 复习巩固</b>。
+    拼读课不是让孩子记住几个拼读词，而是建立「看到字母组合 → 识别音素 → blending → 独立读出新词」的能力；
+    同时<b>听说目标必须保留</b>，孩子要在真实情境里听懂和说出这些语言。
+  </p>
+
+  <h2>一、八阶段主表</h2>
+  <table>
+    <thead>
+      <tr><th style="width:17%">阶段</th><th style="width:27%">学生要做的动作</th><th style="width:40%">屏幕上必须出现的东西</th><th style="width:16%">参考页</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="stage"><span class="n">1</span>教学目标</td>
+        <td>说出今天两个目标：听说什么、拼读什么。</td>
+        <td>左右双栏：四行 <b>LISTEN &amp; SPEAK</b> + 四行 <b>PHONICS</b>，图只做背景，不抢目标。</td>
+        <td class="pages">P1</td>
+      </tr>
+      <tr>
+        <td class="stage"><span class="n">2</span>情境导入</td>
+        <td>进情境、看图说话、找线索、猜。</td>
+        <td>大场景图 + 一个可见线索（门上的 e）+ 三选一预测；<b>不揭目标词</b>。</td>
+        <td class="pages">P2–P3</td>
+      </tr>
+      <tr>
+        <td class="stage"><span class="n">3</span>拼读发现</td>
+        <td>认词 → 听音 → 数三个音 → 逐个发音 → 合音 → 发现词族。</td>
+        <td>词 + 图、三格字母、一拍一个音、第四拍给整词；同一页收 <b>-en</b> 换首音。</td>
+        <td class="pages">P4–P6</td>
+      </tr>
+      <tr>
+        <td class="stage"><span class="n">4</span>引导练习</td>
+        <td>在游戏里反复用刚学的技能，教师仍可提示。</td>
+        <td>五词收口、找词加星；<b>语言游戏与拼读游戏分开挂标签</b>。</td>
+        <td class="pages">P7–P9</td>
+      </tr>
+      <tr>
+        <td class="stage"><span class="n">5</span>独立练习</td>
+        <td>撤掉示范与整词，自己读、自己补音。</td>
+        <td>只给图 + <b>缺一个字母</b>的三格，点开才补字母；屏幕上没有整词可抄。</td>
+        <td class="pages">P10</td>
+      </tr>
+      <tr>
+        <td class="stage"><span class="n">6</span>情境运用</td>
+        <td>把词放回句子、故事、复述里用。</td>
+        <td>母鸡跑掉、pen &amp; pet、地图七站复述；每站<b>图 + 整句</b>。</td>
+        <td class="pages">P11–P13</td>
+      </tr>
+      <tr>
+        <td class="stage"><span class="n">7</span>拼读迁移</td>
+        <td>面对<b>没教过</b>的词，自己拆、自己合、自己读。</td>
+        <td>五个新词（只给字母），先读，点开才出图与短语做核对。</td>
+        <td class="pages">P14</td>
+      </tr>
+      <tr>
+        <td class="stage"><span class="n">8</span>复习结束</td>
+        <td>唱回整首、核对目标、领作业。</td>
+        <td>歌谣四行（逐行点开）+ 六条自评（听说 2 + 拼读 3 + 价值 1）。</td>
+        <td class="pages">P15</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">页数不固定：内容多就一阶段多页（例：导入 2 页），内容少就合并；<b>顺序不可调换</b>，也不许把某一阶段整段省掉——省掉哪一段，孩子就少一次从「会跟读」到「会读」的机会。</p>
+
+  <h2>二、五条底层原则</h2>
+  <div class="five">
+    <div class="step"><i>01</i><b>Context before phonics</b><span>先有情境，再出词。开门就是不许把一排单词直接放屏幕上跟读。</span></div>
+    <div class="step"><i>02</i><b>Sound before names</b><span>说音不说字母名。/b/ 不是「bee」。中文课堂上这一条最容易破。</span></div>
+    <div class="step"><i>03</i><b>Blending before memory</b><span>不许直接教整词发音，要让孩子看见三个音怎么合起来。</span></div>
+    <div class="step"><i>04</i><b>Practice before independence</b><span>先有教师带、同伴帮，再撤支架；独立页不许出现现成答案。</span></div>
+    <div class="step"><i>05</i><b>Application before transfer</b><span>先在熟句子里用，再拿新词验证规则。顺序反了，测的只是记忆。</span></div>
+  </div>
+
+  <h2>三、拆音解码：固定五步</h2>
+  <div class="five">
+    <div class="step"><i>1</i><b>听音</b><span>先听整词，不看字，不许跟读。</span></div>
+    <div class="step"><i>2</i><b>数三个音</b><span>伸出手指，一音一指。</span></div>
+    <div class="step"><i>3</i><b>逐个发音</b><span>/b/ … /e/ … /d/，只说音。</span></div>
+    <div class="step"><i>4</i><b>合起来</b><span>先慢后快，第四拍才给整词。</span></div>
+    <div class="step"><i>5</i><b>对回字母</b><span>三段色块 → 再听一次 → 摆字母。</span></div>
+  </div>
+  <p class="note">四页分工：<b>I do</b>（bed 示范，教师点）→ <b>We do</b>（leg + hen，全班一起）→ <b>You do</b>（-en 换首音，学生说）→ <b>收口</b>（五个词一次读完，不再提示）。同一套动作重复四遍，不是四页不同活动。</p>
+
+  <h2>四、课时蓝图（开做 PPT 之前先填）</h2>
+  <table>
+    <thead><tr><th style="width:22%">必答项</th><th>要写清什么</th></tr></thead>
+    <tbody>
+      <tr><td><b>1. Target sound</b></td><td>本课核心音素或规则（例：短元音 /e/，CVC，-en 词族）。一节课只锁一个。</td></tr>
+      <tr><td><b>2. Target words</b></td><td>核心词（bed / leg / hen / pen / pet / yes）与复习词分开列；复习词不进新授页。</td></tr>
+      <tr><td><b>3. Listening &amp; Speaking</b></td><td>孩子在情境里要听懂什么、说出什么（How many…? / One hen, two legs. / The pet dog can write!）。</td></tr>
+      <tr><td><b>4. Practice gradient</b></td><td>从教师带到独立的四级：带读 → 同伴 → 独立读熟词 → 独立读新词。每级写一页。</td></tr>
+      <tr><td><b>5. Transfer words</b></td><td>五个符合规则、课本没有的词（red / web / wet / den / jet），并注明每词的核对图。</td></tr>
+    </tbody>
+  </table>
+  <p class="flag"><b>硬规矩：蓝图没填完，不开工做页面。</b>缺第 5 项就等于这节课没有迁移环节；缺第 3 项就会变成纯拼读训练，听说目标丢失。</p>
+
+  <h2>五、页面类型（按类型排，不按页数排）</h2>
+  <table>
+    <thead><tr><th style="width:30%">页面类型</th><th>设计要求</th></tr></thead>
+    <tbody>
+      <tr><td>Learning objectives</td><td>听说 + 拼读双栏，条数对等（4 + 4），一条一行，不写长句。</td></tr>
+      <tr><td>Contextual opening</td><td>一张大场景图；线索可见、答案不可见；预测给 2–3 个选项。</td></tr>
+      <tr><td>Word recognition</td><td>图与词同框；图先于词出现，词后于音出现。</td></tr>
+      <tr><td>Sound discovery</td><td>三格字母 + 四个状态（听 / 一 / 二 / 合），一步一点。</td></tr>
+      <tr><td>Word family</td><td>首音换、词尾不动；三个词同屏，颜色只标变化位。</td></tr>
+      <tr><td>Interactive game</td><td>规则一行说完；点错有反馈但不淘汰；星星或进度可见。</td></tr>
+      <tr><td>Independent practice</td><td>无整词、无示范、无教师提示；点开才给答案。</td></tr>
+      <tr><td>Sentence / story application</td><td>目标词进句子；一页只讲一件事，句子不超过两句。</td></tr>
+      <tr><td>Retelling</td><td>地图 + 编号点 + 图与整句；先扶持后撤架。</td></tr>
+      <tr><td>Transfer challenge</td><td>只给字母；读在前、图在后；五个词一屏，不分组提示。</td></tr>
+      <tr><td>Review</td><td>拼读回顾 + 语言回顾 + 自评 + 作业，四块齐全。</td></tr>
+    </tbody>
+  </table>
+  <p class="note">PPT 不是练习册：书写、拼写、反复抄写放 Workbook；PPT 只负责情境、示范、互动、输出。一页一个教学任务，一页一个有意义互动。</p>
+
+  <h2>六、拼读练习与语言练习必须分开标</h2>
+  <table>
+    <thead><tr><th style="width:26%">活动</th><th style="width:22%">归类</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>Sound hunt（找 /e/）</td><td><b>Phonics</b></td><td>练音素识别。</td></tr>
+      <tr><td>Build a word / Missing sound</td><td><b>Phonics</b></td><td>练拆分与合成。</td></tr>
+      <tr><td>Word family（hen / pen / ten）</td><td><b>Phonics</b></td><td>练规律发现。</td></tr>
+      <tr><td>Count the legs（1 hen → 2 legs）</td><td><b>Language</b></td><td>练数字与数量表达，不是拼读。</td></tr>
+      <tr><td>How many…? / 故事问答</td><td><b>Language</b></td><td>练听说，不承担拼读目标。</td></tr>
+    </tbody>
+  </table>
+  <p class="note">执行：每个互动页在<b>左上角挂 LANGUAGE 或 PHONICS 标签</b>，教师一眼能分清，Agent 也不会把热闹当成拼读。比例建议 <b>拼读 : 语言 ≈ 6 : 4</b>，语言游戏不占拼读练习的名额。</p>
+
+  <h2>七、L3 15 页落位（样板）</h2>
+  <table>
+    <thead><tr><th style="width:8%">页</th><th style="width:22%">阶段</th><th style="width:26%">页面</th><th>核心动作</th></tr></thead>
+    <tbody>
+      <tr><td>P1</td><td>01 Objectives</td><td>双栏目标</td><td>4 条听说 + 4 条拼读，不点不揭</td></tr>
+      <tr><td>P2</td><td>02 Warm-up</td><td>农场数动物 11–20</td><td>读数字、说动物、点开核对</td></tr>
+      <tr><td>P3</td><td>02 Warm-up</td><td>小屋 + 门上的 e + 预测</td><td>开门见线索，猜里面是什么</td></tr>
+      <tr><td>P4</td><td>03 Discovery</td><td>bed（I do）</td><td>听 → 三个音 → 合 → 给词</td></tr>
+      <tr><td>P5</td><td>03 Discovery</td><td>leg + hen（We do）</td><td>掀被子，全班拆两个词</td></tr>
+      <tr><td>P6</td><td>03 Discovery</td><td>-en 词族（You do）</td><td>换首音，拖词配图</td></tr>
+      <tr><td>P7</td><td>04 Guided</td><td>五词收口</td><td>bed leg pen pet yes，不再示范</td></tr>
+      <tr><td>P8</td><td>04 Guided · LANGUAGE</td><td>数腿</td><td>Next hen，2/4/6/8 腿</td></tr>
+      <tr><td>P9</td><td>04 Guided · PHONICS</td><td>找词加星</td><td>说一个 -en 词，点中得星</td></tr>
+      <tr><td>P10</td><td>05 Independent</td><td>缺一个字母</td><td>只给图 + 两格，自己补第三个音</td></tr>
+      <tr><td>P11</td><td>06 Application</td><td>母鸡跑掉</td><td>We count and count. The hens run away!</td></tr>
+      <tr><td>P12</td><td>06 Application</td><td>pen &amp; pet</td><td>开门 → 笔 → 宠物狗写字</td></tr>
+      <tr><td>P13</td><td>06 Application</td><td>地图复述七站</td><td>点一站说一句，最后整段复述</td></tr>
+      <tr><td>P14</td><td>07 Transfer</td><td>五个新词</td><td>red web wet den jet，先读后看图</td></tr>
+      <tr><td>P15</td><td>08 Review</td><td>歌谣 + 六条自评</td><td>逐行唱，逐条勾，领作业</td></tr>
+    </tbody>
+  </table>
+
+  <h2>八、与 v1.0（七阶段）的差别</h2>
+  <ul class="plain">
+    <li><b>独立练习独立成页</b>：v1.0 把它和新词迁移混在「练习与输出」里，结果测的是记忆；v2.0 拆成 P10（熟词、无示范）与 P14（新词、无教学）。</li>
+    <li><b>迁移变成必备环节</b>，不是可选：每课必须有五个「课本没有」的词。</li>
+    <li><b>目标页双线</b>：听说与拼读分开列，各自检查；会说 hen ≠ 会读 h-e-n。</li>
+    <li><b>练习挂标签</b>：LANGUAGE / PHONICS 上屏，防止把数腿当成拼读练习。</li>
+    <li><b>游戏归到第 4 阶段</b>，不再单独一段；游戏只服务拼读或语言目标，不为热闹存在。</li>
+    <li><b>先有蓝图再排页</b>：五问没答完不动手。</li>
+  </ul>
+
+  <h2>九、验收清单</h2>
+  <ul class="check">
+    <li>P1 同时写清听说目标与拼读目标，条数对等，没有混为一谈。</li>
+    <li>导入页不出现目标词的整词拼写；线索与预测都在。</li>
+    <li>拼读页走完五步：听音 → 数音 → 逐个发音 → 合音 → 对回字母。</li>
+    <li>四个拼读页有 I do / We do / You do / 收口的分工，不是四页同难度。</li>
+    <li>每个互动页挂 LANGUAGE 或 PHONICS 标签，拼读练习不少于四页。</li>
+    <li>独立练习页没有整词、没有示范、没有教师提示，答案靠点击。</li>
+    <li>语境页的句子来自课文，一词一句，不堆长句。</li>
+    <li>迁移页五个词全部符合本课规则，且课本里没有出现过。</li>
+    <li>复习页四块齐全：歌谣、拼读回顾、语言回顾、作业。</li>
+    <li>打印态答案可见（缺字母补全、图片显示），互动态答案不可见。</li>
+  </ul>
+
+  <p class="flag"><b>一句话记法：</b>先情境，后声音；先拆开，后合起；先带做，后独立；先句子，后新词。八段顺序不动，页数随内容伸缩。</p>
+
+  <footer>LOOK Phonics Universal Structure v2.0 · 2026-12-04 · 结构基准；视觉基准照 Unit 10 Lesson 2 定稿（圆角 22–24 / 投影 0 14 30 / 奶油面板 + 左侧色条）。</footer>
+</div>
+
+</body>
+</html>
